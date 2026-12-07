@@ -5,7 +5,7 @@ $pluginRoot = $PSScriptRoot
 $pluginSource = [System.IO.File]::ReadAllText((Join-Path $pluginRoot 'transition-lab.php'))
 $pluginVersion = [regex]::Match($pluginSource, 'Version:\s*([0-9.]+)').Groups[1].Value
 if (-not $pluginVersion) { throw 'Missing plugin version' }
-$releasePaths = @('transition-lab.php', 'README.md', 'LICENSE', 'THIRD-PARTY-LICENSES.txt', 'config/schema.json', 'build.cjs', 'swup-entry.js', 'package.json', 'package-lock.json')
+$releasePaths = @('transition-lab.php', 'README.md', 'LICENSE', 'THIRD-PARTY-LICENSES.txt', 'config/schema.json', 'build.cjs', 'check-text.cjs', 'swup-entry.js', 'package.json', 'package-lock.json')
 foreach ($releaseFolder in @('assets', 'includes', 'src')) {
     $releasePaths += Get-ChildItem -LiteralPath (Join-Path $pluginRoot $releaseFolder) -File | ForEach-Object { $releaseFolder + '/' + $_.Name }
 }

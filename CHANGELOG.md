@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.3 — Public beta
+
+- Restore Japanese text in the README that was replaced with question marks during a shell-based edit.
+- Check project text for invalid UTF-8, replacement characters and runs of question marks before every build.
+- Include the text checker in the installable ZIP so rebuilding from its source still works.
+- Animation behavior and saved settings remain unchanged.
+
 ## 0.7.2 — Public beta
 
 - Match the PHP.wasm test binary to the Node runtime's JSPI/Asyncify capability, fixing initialization on GitHub-hosted runners.

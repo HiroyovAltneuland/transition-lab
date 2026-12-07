@@ -1,12 +1,12 @@
 # Transition Lab
 
-WordPress???????CDN???????????????????????????????????????6????????????????????????????????????
+WordPress向けのグラデーション出現・画像ホバー・ページ遷移プラグイン。ライブラリを同梱しているため、閲覧時に外部CDNへアクセスしません。テーマに合わせたプリセットと6項目のセレクター設定、管理者プレビュー、サイト全体への適用に対応します。
 
 Configurable gradient reveals, image hover effects and Swup page transitions for WordPress.
 
-**0.7.2?????**?????????????????????????????
+**0.7.3：公開β版**。まず管理者プレビューでテーマとの相性を確認してください。
 
-[??ZIP???????](https://github.com/HiroyovAltneuland/transition-lab/releases) ? [????](CHANGELOG.md) ? [?????](https://github.com/HiroyovAltneuland/transition-lab/issues)
+[配布ZIPをダウンロード](https://github.com/HiroyovAltneuland/transition-lab/releases) · [変更履歴](CHANGELOG.md) · [不具合報告](https://github.com/HiroyovAltneuland/transition-lab/issues)
 
 ![Transition Lab：ワイプ出現と画像ホバーのデモ](media/transition-lab-preview.gif)
 
@@ -24,17 +24,15 @@ Transition LabはGNU General Public License v2以降（`GPL-2.0-or-later`）で�
 
 成果物はプラグインフォルダーの1つ上の`transition-lab-<バージョン>.zip`と`transition-lab.zip`です。バージョンはPHPヘッダーを参照します。ZIP内は`transition-lab/`を根元とし、実行用ファイル、ライセンス、改変・再ビルド用の`src/`・`build.cjs`・`swup-entry.js`・package定義を含めます。node_modules、テスト用キャッシュ、サイトの設定やDBは含めません。格納順とタイムスタンプを固定しています。同じ環境・同じ入力で同じZIPを生成します。ZIP内のソースからの再ビルドは`npm ci`、`npm run build`で行えます。
 
-GitHubでは、この`transition-lab`フォルダー自体をリポジトリのルートにします。`.github/workflows/release.yml`が、`v0.7.2`などのタグのpushで同じ処理を実行し、成功したZIPをGitHub Releaseへ添付します。タグ名とPHPヘッダーのバージョンが一致しない場合は失敗します。既存Releaseは上書きしません。GitHubの「Source code (zip)」ではなく、添付された`transition-lab-<バージョン>.zip`をWordPressへインストールしてください。
+GitHubでは、この`transition-lab`フォルダー自体をリポジトリのルートにします。`.github/workflows/release.yml`が、`v0.7.3`などのタグのpushで同じ処理を実行し、成功したZIPをGitHub Releaseへ添付します。タグ名とPHPヘッダーのバージョンが一致しない場合は失敗します。既存Releaseは上書きしません。GitHubの「Source code (zip)」ではなく、添付された`transition-lab-<バージョン>.zip`をWordPressへインストールしてください。
 
-公開手順は、PHPヘッダーとREADMEのバージョンを更新し、変更をコミットしてから、そのコミットに対応する`v<バージョン>`タグをpushする流れです。タグのpushはRelease公開の操作になります。現時点ではGitHubへの登録・タグのpush・Release公開は実施していません。
-
-WordPress向けのグラデーション出現・画像ホバー・ページ遷移プラグイン。テーマに合わせたプリセットと6項目のセレクター設定、管理者プレビュー、サイト全体への適用に対応します。
+公開手順は、PHPヘッダーとREADMEのバージョンを更新し、変更をコミットしてから、そのコミットに対応する`v<バージョン>`タグをpushする流れです。タグのpushはRelease公開の操作になります。0.xのReleaseはβ版（Pre-release）として公開します。
 
 ## 更新・確認
 
-1. WordPressの「プラグイン → 新規追加 → アップロード」で`transition-lab-0.7.2.zip`を選択。
+1. WordPressの「プラグイン → 新規追加 → アップロード」で`transition-lab-0.7.3.zip`を選択。
 2. 既存プラグインを置き換える確認画面で更新し、有効化。
-3. 管理者ログイン中に https://altneuland.net/?transition_lab=wipe を開く。
+3. 管理者ログイン中に、自分のサイトのURLへ `?transition_lab=wipe` を付けて開く（例：`https://example.com/?transition_lab=wipe`）。
 
 初期状態では一般訪問者は通常表示。「設定 → Transition Lab → サイト全体に適用」をオンにして保存すると、URLのクエリなしで一般訪問者にもワイプを適用します。オフに戻すと管理者プレビューだけになります。切替時は既存のページキャッシュ/CDNキャッシュを削除してください。プラグインの無効化でも終了します。テーマの編集は不要です。以前の`fade` / `lift`は比較用です。
 

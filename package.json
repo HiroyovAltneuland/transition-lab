@@ -3,6 +3,7 @@
   "private": true,
   "license": "GPL-2.0-or-later",
   "scripts": {
+    "prebuild": "node check-text.cjs",
     "build": "node build.cjs",
     "release": "node release.cjs",
     "test": "node --test --test-timeout=60000 tests/motion.test.cjs tests/settings.test.cjs tests/targets.test.cjs",
