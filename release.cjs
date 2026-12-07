@@ -7,6 +7,7 @@ const version = fs.readFileSync(path.join(root, 'transition-lab.php'), 'utf8').m
 if (!version) throw new Error('Missing or invalid plugin version');
 const tag = process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : null;
 if (tag && tag !== `v${version}`) throw new Error(`Tag ${tag} does not match plugin version v${version}`);
+if (process.argv.includes('--check-version')) { console.log(`Release version: ${version}`); process.exit(0); }
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
   if (result.error) throw result.error;

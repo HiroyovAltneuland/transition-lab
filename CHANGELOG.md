@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.7.0 — First public beta
+## 0.7.1 — Public beta
+
+- Split release CI into version validation, build, test and ZIP verification steps with bounded timeouts.
+- Use patched `ws` 8.23.0 for the development-only PHP.wasm runtime (GHSA-37g9-w4hg-h9qr). This dependency is not included in the WordPress plugin ZIP.
+- Animation behavior and saved settings are unchanged from 0.7.0.
+
+## 0.7.0 — Generalization preview
 
 - Left-to-right gradient reveals for text and images.
 - A gradient sweep and configurable zoom on image hover.

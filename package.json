@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node build.cjs",
     "release": "node release.cjs",
-    "test": "node --test tests/motion.test.cjs tests/settings.test.cjs tests/targets.test.cjs",
+    "test": "node --test --test-timeout=60000 tests/motion.test.cjs tests/settings.test.cjs tests/targets.test.cjs",
     "test:themes": "node tests/wordpress-lab.cjs",
     "lab": "node tests/wordpress-lab.cjs --serve"
   },
@@ -15,6 +15,11 @@
     "@swup/head-plugin": "2.3.1",
     "@swup/slide-theme": "2.0.2",
     "swup": "4.10.0"
+  },
+  "overrides": {
+    "@php-wasm/node": {
+      "ws": "8.23.0"
+    }
   },
   "devDependencies": {
     "@php-wasm/node": "3.1.67",

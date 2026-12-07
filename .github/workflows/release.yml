@@ -14,7 +14,7 @@ concurrency:
 jobs:
   release:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -24,9 +24,20 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Install locked dependencies
+        timeout-minutes: 3
         run: npm ci
-      - name: Build, test and verify installable ZIP
-        run: npm run release
+      - name: Check release tag
+        run: node release.cjs --check-version
+      - name: Build plugin assets
+        timeout-minutes: 2
+        run: npm run build
+      - name: Test
+        timeout-minutes: 2
+        run: npm test
+      - name: Create and verify installable ZIP
+        timeout-minutes: 2
+        shell: powershell
+        run: ./build-zip.ps1
       - name: Publish GitHub Release
         shell: pwsh
         env:
