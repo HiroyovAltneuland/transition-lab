@@ -15,7 +15,7 @@
     "hoverRest": ["ホバー：静止中の濃さ", 12, 0, 100, 1, "%"]
   },
   "selectors": {
-    "contentRoot": {"label":"コンテンツの根元","allowAuto":true,"optional":false},
+    "contentRoot": {"label":"コンテンツのルート要素","allowAuto":true,"optional":false},
     "pageContainer": {"label":"ページ切替対象","allowAuto":true,"optional":true},
     "navigation": {"label":"ナビゲーション","allowAuto":false,"optional":true},
     "reveal": {"label":"出現対象","allowAuto":false,"optional":true},

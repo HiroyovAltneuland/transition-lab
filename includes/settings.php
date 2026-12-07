@@ -61,7 +61,7 @@ function transition_lab_render_settings() {
     <?php foreach ( transition_lab_schema()['selectors'] as $key => $field ) : ?>
         <tr><th scope="row"><label for="tl-selector-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label></th><td>
         <input class="large-text code" type="text" id="tl-selector-<?php echo esc_attr( $key ); ?>" data-tl-selector="<?php echo esc_attr( $key ); ?>" name="design[selectors][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $settings['selectors'][ $key ] ); ?>" maxlength="2048" <?php echo $field['optional'] ? '' : 'required'; ?>>
-        <p class="description"><?php echo esc_html( $field['allowAuto'] ? 'auto または一意な領域を指定。' : ( 'navigation' === $key ? 'ページ全体から一意なナビを指定。' : 'コンテンツの根元の内側で検索。' ) ); ?> <?php echo esc_html( 'imageWrappers' === $key ? '空欄なら選択した画像を自動で包みます。' : ( $field['optional'] ? '空欄ならこの機能を停止します。' : '' ) ); ?></p></td></tr>
+        <p class="description"><?php echo esc_html( $field['allowAuto'] ? 'auto または一意な領域を指定。' : ( 'navigation' === $key ? 'ページ全体から一意なナビを指定。' : 'コンテンツのルート要素の内側で検索。' ) ); ?> <?php echo esc_html( 'imageWrappers' === $key ? '空欄なら選択した画像を自動で包みます。' : ( $field['optional'] ? '空欄ならこの機能を停止します。' : '' ) ); ?></p></td></tr>
     <?php endforeach; ?>
     </tbody></table>
     <p id="tl-selector-status" role="status"></p>

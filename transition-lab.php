@@ -4,7 +4,7 @@
  * Description: Configurable gradient reveals, image hover effects and Swup page transitions for WordPress.
  * Plugin URI: https://github.com/HiroyovAltneuland/transition-lab
  * Author: HiroyovAltneuland
- * Version: 0.7.3
+ * Version: 0.7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */

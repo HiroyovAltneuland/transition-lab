@@ -4,7 +4,7 @@ WordPress向けのグラデーション出現・画像ホバー・ページ遷�
 
 Configurable gradient reveals, image hover effects and Swup page transitions for WordPress.
 
-**0.7.3：公開β版**。まず管理者プレビューでテーマとの相性を確認してください。
+**0.7.4：公開β版**。まず管理者プレビューでテーマとの相性を確認してください。
 
 [配布ZIPをダウンロード](https://github.com/HiroyovAltneuland/transition-lab/releases) · [変更履歴](CHANGELOG.md) · [不具合報告](https://github.com/HiroyovAltneuland/transition-lab/issues)
 
@@ -22,15 +22,15 @@ Transition LabはGNU General Public License v2以降（`GPL-2.0-or-later`）で�
 
 開発用リポジトリではNode.js 24とPowerShellを使い、初回に`npm ci`、以降は`npm run release`を実行します。ビルド、自動テスト、ZIP作成、ZIP内の全ファイルと元ファイルの一致検査を順に実施し、失敗時はそこで停止します。Windowsでは付属のPowerShell、macOS/Linuxでは`pwsh`が必要です。
 
-成果物はプラグインフォルダーの1つ上の`transition-lab-<バージョン>.zip`と`transition-lab.zip`です。バージョンはPHPヘッダーを参照します。ZIP内は`transition-lab/`を根元とし、実行用ファイル、ライセンス、改変・再ビルド用の`src/`・`build.cjs`・`swup-entry.js`・package定義を含めます。node_modules、テスト用キャッシュ、サイトの設定やDBは含めません。格納順とタイムスタンプを固定しています。同じ環境・同じ入力で同じZIPを生成します。ZIP内のソースからの再ビルドは`npm ci`、`npm run build`で行えます。
+成果物はプラグインフォルダーの1つ上の`transition-lab-<バージョン>.zip`と`transition-lab.zip`です。バージョンはPHPヘッダーを参照します。ZIP内は`transition-lab/`をルートディレクトリとし、実行用ファイル、ライセンス、改変・再ビルド用の`src/`・`build.cjs`・`swup-entry.js`・package定義を含めます。node_modules、テスト用キャッシュ、サイトの設定やDBは含めません。格納順とタイムスタンプを固定しています。同じ環境・同じ入力で同じZIPを生成します。ZIP内のソースからの再ビルドは`npm ci`、`npm run build`で行えます。
 
-GitHubでは、この`transition-lab`フォルダー自体をリポジトリのルートにします。`.github/workflows/release.yml`が、`v0.7.3`などのタグのpushで同じ処理を実行し、成功したZIPをGitHub Releaseへ添付します。タグ名とPHPヘッダーのバージョンが一致しない場合は失敗します。既存Releaseは上書きしません。GitHubの「Source code (zip)」ではなく、添付された`transition-lab-<バージョン>.zip`をWordPressへインストールしてください。
+GitHubでは、この`transition-lab`フォルダー自体をリポジトリのルートにします。`.github/workflows/release.yml`が、`v0.7.4`などのタグのpushで同じ処理を実行し、成功したZIPをGitHub Releaseへ添付します。タグ名とPHPヘッダーのバージョンが一致しない場合は失敗します。既存Releaseは上書きしません。GitHubの「Source code (zip)」ではなく、添付された`transition-lab-<バージョン>.zip`をWordPressへインストールしてください。
 
 公開手順は、PHPヘッダーとREADMEのバージョンを更新し、変更をコミットしてから、そのコミットに対応する`v<バージョン>`タグをpushする流れです。タグのpushはRelease公開の操作になります。0.xのReleaseはβ版（Pre-release）として公開します。
 
 ## 更新・確認
 
-1. WordPressの「プラグイン → 新規追加 → アップロード」で`transition-lab-0.7.3.zip`を選択。
+1. WordPressの「プラグイン → 新規追加 → アップロード」で`transition-lab-0.7.4.zip`を選択。
 2. 既存プラグインを置き換える確認画面で更新し、有効化。
 3. 管理者ログイン中に、自分のサイトのURLへ `?transition_lab=wipe` を付けて開く（例：`https://example.com/?transition_lab=wipe`）。
 
@@ -47,14 +47,16 @@ GitHubでは、この`transition-lab`フォルダー自体をリポジトリの�
 
 | 設定 | 指定と動作 |
 | --- | --- |
-| コンテンツの根元 | 一意な領域かauto。出現・画像をこの内側で探す |
+| コンテンツのルート要素 | 一意な領域かauto。出現・画像をこの内側で探す |
 | ページ切替対象 | 一意な領域かauto。空欄でSwupだけ停止 |
 | ナビゲーション | ページ全体の一意なナビ。空欄で同期なし |
-| 出現対象 | 根元内の文字・見出し等。画像対象も出現演出に追加。空欄で出現演出全体を停止 |
-| 画像対象 | 根元内のimg要素。空欄で画像ホバーを停止 |
+| 出現対象 | ルート要素内の文字・見出し等。画像対象も出現演出に追加。空欄で出現演出全体を停止 |
+| 画像対象 | ルート要素内のimg要素。空欄で画像ホバーを停止 |
 | 画像の既存ラッパー | 対象画像を含む最も近いラッパー。空欄または一致なしなら画像だけを自動で包む |
 
-autoは根元とページ切替対象だけで使えます。根元は`#content`→`main`→`#primary`→`.site-content`、切替対象は`#main`→`main`→`#primary`→`.site-content`の順に、一意な領域を探します。html/bodyは対象にできません。明示したセレクターが見つからなくても別の候補に置き換えません。
+ルート要素は、出現・画像の対象を探す基準となるHTML要素です。「ルート要素内」はその子孫要素の範囲を指します。クラスに限らず、IDやタグでも指定できます。例えばルート要素を`#content`、画像対象を`img`にすると、`#content`内にある画像が対象になります。
+
+autoはルート要素とページ切替対象だけで使えます。ルート要素は`#content`→`main`→`#primary`→`.site-content`、切替対象は`#main`→`main`→`#primary`→`.site-content`の順に、一意な領域を探します。html/bodyは対象にできません。明示したセレクターが見つからなくても別の候補に置き換えません。
 
 ページ遷移先でも、最初に決めた切替対象が一意に存在することを確認します。違う領域しかない場合は通常のページ移動へ戻します。Swupが停止していても、出現・画像ホバーは独立して使えます。
 

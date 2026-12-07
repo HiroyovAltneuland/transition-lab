@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.4 — Public beta
+
+- Use the Japanese term for "root element" consistently in selector settings and the README.
+- Clarify that selectors search descendants of the chosen root element; the root can be selected by ID, class or tag.
+- Animation behavior and saved settings remain unchanged.
+
 ## 0.7.3 — Public beta
 
 - Restore Japanese text in the README that was replaced with question marks during a shell-based edit.
