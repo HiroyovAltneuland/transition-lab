@@ -1,0 +1,10 @@
+node_modules/
+.test-cache/
+*.zip
+.env
+.env.*
+.DS_Store
+
+# Early comparison mockups are retained locally, outside the public release.
+demo/
+preview-server.cjs

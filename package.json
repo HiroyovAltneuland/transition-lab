@@ -1,0 +1,25 @@
+{
+  "name": "transition-lab",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "node build.cjs",
+    "release": "node release.cjs",
+    "test": "node --test tests/motion.test.cjs tests/settings.test.cjs tests/targets.test.cjs",
+    "test:themes": "node tests/wordpress-lab.cjs",
+    "lab": "node tests/wordpress-lab.cjs --serve"
+  },
+  "dependencies": {
+    "@swup/a11y-plugin": "5.2.2",
+    "@swup/body-class-plugin": "3.3.0",
+    "@swup/head-plugin": "2.3.1",
+    "@swup/slide-theme": "2.0.2",
+    "swup": "4.10.0"
+  },
+  "devDependencies": {
+    "@php-wasm/node": "3.1.67",
+    "@wp-playground/wordpress": "3.1.67",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "fields": {
+    "zoomPercent": ["画像の拡大率", 110, 100, 150, 1, "%"],
+    "revealWipe": ["出現：カラーが走る時間", 0.1, 0, 5, 0.01, "秒"],
+    "revealFade": ["出現：フェード時間", 0.28, 0, 5, 0.01, "秒"],
+    "stagger": ["出現：要素間の時間差", 0.045, 0, 1, 0.005, "秒"],
+    "hoverSweep": ["ホバー：カラーが走る時間", 0.1, 0, 5, 0.01, "秒"],
+    "hoverSettle": ["ホバー：色が薄くなる時間", 0.18, 0, 5, 0.01, "秒"],
+    "hoverOut": ["ホバー解除：色が消える時間", 0.16, 0, 5, 0.01, "秒"],
+    "zoomDuration": ["画像の拡大・縮小時間", 0.22, 0, 5, 0.01, "秒"],
+    "pageDuration": ["ページ遷移：横移動時間", 0.22, 0, 5, 0.01, "秒"],
+    "pageFade": ["ページ遷移：フェード時間", 0.18, 0, 5, 0.01, "秒"],
+    "revealOpacity": ["出現時の色の濃さ", 60, 0, 100, 1, "%"],
+    "hoverPeak": ["ホバー：走っている間の濃さ", 48, 0, 100, 1, "%"],
+    "hoverRest": ["ホバー：静止中の濃さ", 12, 0, 100, 1, "%"]
+  },
+  "selectors": {
+    "contentRoot": {"label":"コンテンツの根元","allowAuto":true,"optional":false},
+    "pageContainer": {"label":"ページ切替対象","allowAuto":true,"optional":true},
+    "navigation": {"label":"ナビゲーション","allowAuto":false,"optional":true},
+    "reveal": {"label":"出現対象","allowAuto":false,"optional":true},
+    "images": {"label":"画像対象","allowAuto":false,"optional":true},
+    "imageWrappers": {"label":"画像の既存ラッパー","allowAuto":false,"optional":true}
+  },
+  "defaultPreset": "the-box",
+  "presets": {
+    "the-box": {
+      "label":"The Box + CC Child Pages",
+      "selectors": {
+        "contentRoot":"auto", "pageContainer":"#main", "navigation":"#site-navigation",
+        "reveal":"[data-tl-reveal], .entry-title, .entry-content > h2, .entry-content > h3, .entry-content > p, .entry-content > ul > li, .entry-content > ol > li, .ccpage_linked_title, .ccpages_excerpt",
+        "images":".entry-content img, .post-thumbnail img, [data-tl-media] img",
+        "imageWrappers":".ccpage_linked_thumb, .post-thumbnail, .featured-image, [data-tl-media]"
+      }
+    },
+    "wordpress": {
+      "label":"WordPress標準構造・自動判定",
+      "selectors": {
+        "contentRoot":"auto", "pageContainer":"auto", "navigation":"",
+        "reveal":"[data-tl-reveal], .entry-title, .entry-content > h2, .entry-content > h3, .entry-content > p, .entry-content > ul > li, .entry-content > ol > li, .wp-block-post-title, .wp-block-post-content > h2, .wp-block-post-content > h3, .wp-block-post-content > p, .wp-block-post-excerpt",
+        "images":".entry-content img, .post-thumbnail img, .wp-block-post-content img, .wp-block-post-featured-image img, .wp-block-image img",
+        "imageWrappers":".post-thumbnail, .featured-image, .wp-block-post-featured-image, .wp-block-image, [data-tl-media]"
+      }
+    },
+    "generic": {
+      "label":"汎用HTML・自動判定",
+      "selectors": {
+        "contentRoot":"auto", "pageContainer":"auto", "navigation":"",
+        "reveal":"[data-tl-reveal], h1, h2, h3, p, li",
+        "images":"img", "imageWrappers":"figure, picture, [data-tl-media]"
+      }
+    }
+  },
+  "autoCandidates": {
+    "contentRoot":["#content", "main", "#primary", ".site-content"],
+    "pageContainer":["#main", "main", "#primary", ".site-content"]
+  },
+  "palettes": [
+    ["#003e1f", "#fbe7a2"], ["#23395b", "#e17a5f"],
+    ["#f6cad0", "#355070"], ["#3d006f", "#ffaf76"],
+    ["#001e44", "#00d1d1"], ["#faf1e0", "#852a12"],
+    ["#580031", "#ff726c"], ["#270060", "#fb7dbe"],
+    ["#4a1942", "#70c1b3"], ["#e9c46a", "#299d8e"]
+  ],
+  "runtimeFields": ["revealWipe", "revealFade", "stagger", "hoverSweep", "hoverSettle", "hoverOut", "revealOpacity", "hoverPeak", "hoverRest"],
+  "cssVariables": {
+    "--tl-hover-scale": ["zoomPercent", 100, ""],
+    "--tl-zoom-duration": ["zoomDuration", 1, "s"],
+    "--tl-hover-rest": ["hoverRest", 100, ""],
+    "--tl-page-duration": ["pageDuration", 1, "s"],
+    "--tl-page-fade": ["pageFade", 1, "s"]
+  }
+}

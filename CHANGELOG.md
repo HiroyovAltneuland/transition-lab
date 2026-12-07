@@ -1,0 +1,15 @@
+# Changelog
+
+## 0.7.0 — First public beta
+
+- Left-to-right gradient reveals for text and images.
+- A gradient sweep and configurable zoom on image hover.
+- Swup page transitions with a horizontal slide, matching the reveal direction.
+- Ten editable gradient pairs; timing, opacity and zoom settings.
+- Six configurable selectors and The Box / WordPress / generic HTML presets.
+- Static CSS and JavaScript settings published on save.
+- Administrator preview, selector diagnostics and reduced-motion support.
+- Native navigation fallback for unsupported content and selectors.
+- GPL-2.0-or-later licensing, third-party notices, automated ZIP releases and demo media.
+
+Verified with The Box 1.5.1 + CC Child Pages, Twenty Twenty-Five 1.5 and Twenty Seventeen 2.4. Compatibility with every theme, page builder or plugin is not guaranteed. The installable ZIP is the Release asset named `transition-lab-0.7.0.zip`; GitHub's automatically generated source archive is intended for developers.

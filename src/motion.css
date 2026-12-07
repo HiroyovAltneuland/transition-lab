@@ -1,0 +1,26 @@
+/* JS or network failure must leave content readable. */
+:root { --tl-ease: cubic-bezier(.22,1,.36,1); }
+@view-transition { navigation: none; }
+html { --swup-slide-theme-duration-fade: var(--tl-page-fade); --swup-slide-theme-duration-slide: var(--tl-page-duration); }
+/* Override Slide Theme's vertical axis; every page movement runs left to right. */
+html.tl-swup body { overflow-x: clip; }
+html.tl-swup.is-changing .swup-transition-main { transform: translate3d(0,0,0); transition-timing-function: var(--tl-ease); }
+html.tl-swup.is-animating .swup-transition-main { transform: translate3d(-24px,0,0); }
+html.tl-swup.is-animating.is-leaving .swup-transition-main { transform: translate3d(24px,0,0); }
+.tl-color-layer { position: absolute; display: block; pointer-events: none !important; z-index: 99990; transform-origin: left center; }
+.tl-color-hover { opacity: var(--tl-hover-rest); mix-blend-mode: color; transform-origin: center; }
+.tl-enabled [data-tl-image], .tl-color-hover { scale: 1; transition: scale var(--tl-zoom-duration) var(--tl-ease); }
+.tl-enabled [data-tl-image].tl-hover-zoom, .tl-color-hover.tl-hover-zoom { scale: var(--tl-hover-scale); }
+.tl-image-wrap { display: inline-block; max-width: 100%; vertical-align: top; line-height: 0; }
+.tl-image-wrap img { max-width: 100%; height: auto; }
+.tl-enabled [data-tl-image]:is(a, span) { display: inline-block; }
+.tl-enabled .tl-block-image { display: block; }
+.tl-diagnostics { position: fixed; bottom: 12px; left: 12px; z-index: 99999; max-width: min(440px, 90vw); max-height: 70vh; overflow: auto; padding: 12px 16px; background: #fff; color: #222; border: 1px solid #777; box-shadow: 0 3px 12px #0003; font: 14px/1.5 sans-serif; }
+.tl-diagnostics summary { cursor: pointer; font-weight: bold; }
+.tl-diagnostics dt { font-weight: bold; margin-top: 8px; }
+.tl-diagnostics dd { margin: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  html.tl-swup.is-changing .swup-transition-main { transition: none !important; transform: none !important; opacity: 1 !important; }
+  .tl-color-layer { display: none !important; }
+  .tl-enabled [data-tl-image] { scale: 1 !important; transition: none !important; }
+}
