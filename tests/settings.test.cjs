@@ -3,14 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { PHP } = require('@php-wasm/universal');
-const { loadNodeRuntime } = require('@php-wasm/node');
+const { loadPhpRuntime } = require('./php-runtime.cjs');
 const { JSDOM } = require('jsdom');
 let php;
 before(async () => {
-  const runtimeDir = path.join(__dirname, '../node_modules/@php-wasm/node-8-5/asyncify');
-  const versionDir = fs.readdirSync(runtimeDir).find(name => /^8_5_/.test(name));
-  const wasmBinary = fs.readFileSync(path.join(runtimeDir, versionDir, 'php_8_5.wasm'));
-  php = new PHP(await loadNodeRuntime('8.5', { emscriptenOptions: { wasmBinary, processId: 1 } }));
+  php = new PHP(await loadPhpRuntime());
   php.mkdir('/app'); php.mkdir('/app/includes'); php.mkdir('/app/config'); php.mkdir('/uploads');
   const includes = fs.readdirSync(path.join(__dirname, '../includes')).map(name => 'includes/' + name);
   for (const name of ['transition-lab.php', 'config/schema.json', ...includes]) php.writeFile('/app/' + name, fs.readFileSync(path.join(__dirname, '..', name)));

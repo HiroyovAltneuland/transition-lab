@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — Public beta
+
+- Match the PHP.wasm test binary to the Node runtime's JSPI/Asyncify capability, fixing initialization on GitHub-hosted runners.
+- Share this runtime selection between settings tests and the disposable WordPress lab.
+- Animation behavior and saved settings remain unchanged from 0.7.0.
+
 ## 0.7.1 — Public beta
 
 - Split release CI into version validation, build, test and ZIP verification steps with bounded timeouts.

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
-const { loadNodeRuntime } = require('@php-wasm/node');
+const { loadPhpRuntime } = require('./php-runtime.cjs');
 const { bootWordPressAndRequestHandler } = require('@wp-playground/wordpress');
 const { JSDOM } = require('jsdom');
 const root = path.join(__dirname, '..'), cache = path.join(root, '.test-cache');
@@ -45,12 +45,9 @@ async function selectTheme(theme) {
   `));
 }
 async function boot() {
-  const runtimeDir = path.join(root, 'node_modules/@php-wasm/node-8-5/asyncify');
-  const versionDir = fs.readdirSync(runtimeDir).find(name => /^8_5_/.test(name));
-  const wasmBinary = fs.readFileSync(path.join(runtimeDir, versionDir, 'php_8_5.wasm'));
   handler = await bootWordPressAndRequestHandler({
     siteUrl, documentRoot: '/wordpress', phpVersion: '8.5', maxPhpInstances: 1, cookieStore: false,
-    createPhpRuntime: () => loadNodeRuntime('8.5', { emscriptenOptions: { wasmBinary, processId: 1 } }),
+    createPhpRuntime: loadPhpRuntime,
     wordPressZip: asFile('wordpress.zip'), sqliteIntegrationPluginZip: asFile('sqlite.zip'),
     constants: { WP_DEBUG: false, AUTOMATIC_UPDATER_DISABLED: true, DISABLE_WP_CRON: true }
   });
